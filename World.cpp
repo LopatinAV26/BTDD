@@ -13,7 +13,7 @@ bool globalPlayerIsJump;
 World::World()
     : ratship(new Map1),
       billy(new Player) {
-    billy->shadowEllipse->setPosition(50, 320);
+    billy->shadowEllipse->setPosition({50, 320});
     billy->positionZ = 16;
 }
 
@@ -42,7 +42,7 @@ void World::update(sf::Time &deltaTime) {
         globalPlayerInAir = billy->inAir;
         globalPlayerIsJump = billy->isJump;
 
-        ratship->physicRectPositionZ = billy->getPositionZ();
+        ratship->physicRectPositionZ = static_cast<int>(billy->getPositionZ());
 
         /*        typedef boost::geometry::model::d2::point_xy<double> point_type;
                 typedef boost::geometry::model::polygon<point_type> polygon_type;
@@ -106,9 +106,9 @@ void World::update(sf::Time &deltaTime) {
     }
 }
 
-void World::processEvents(sf::Event event) {
+void World::processInput() {
     if (billy != nullptr)
-        billy->processEvents(event);
+        billy->processInput();
 }
 
 bool World::collisionWithMap() {

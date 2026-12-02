@@ -1,7 +1,8 @@
 #include "Game.h"
 
 Game::Game(sf::ContextSettings settings)
-    : window(sf::VideoMode(windowWidth, windowHeight, 32), "Battle Toads & Double Dragon", sf::Style::Default, settings) {
+    : window(sf::VideoMode({windowWidth, windowHeight}), "Battle Toads & Double Dragon",
+             sf::Style::Default, sf::State::Windowed, settings) {
     //window.setFramerateLimit(60);
 }
 ////////////////////////////////////////////
@@ -11,6 +12,8 @@ void Game::run(int minimumFramePerSeconds) {
 
     while (window.isOpen()) {
         processEvents();
+        if (!window.isOpen())
+            break;
         timeSinceLastUpdate = clock.restart();
 
         while (timeSinceLastUpdate > timePerFrame) {
@@ -23,15 +26,14 @@ void Game::run(int minimumFramePerSeconds) {
 }
 //Обработка событий---------
 void Game::processEvents() {
-    sf::Event event;
-    while (window.pollEvent(event)) {
-        if ((event.type == sf::Event::Closed)
-                or ((event.type == sf::Event::KeyPressed)
-                    and (event.key.code == sf::Keyboard::Escape))) {
+    while (const auto event = window.pollEvent()) {
+        const auto* key = event->getIf<sf::Event::KeyPressed>();
+        if (event->is<sf::Event::Closed>() || (key && key->code == sf::Keyboard::Key::Escape)) {
             window.close();
+            return;
         }
     }
-    world->processEvents(event);
+    world->processInput();
 }
 ////////////////////////////////////////
 void Game::update(sf::Time deltaTime) {

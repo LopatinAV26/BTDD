@@ -1,8 +1,9 @@
 #include "Game.h"
+#include <cstdlib>
 
 int main() {
     sf::ContextSettings settings;
-    settings.antialiasingLevel = 8;
+    settings.antiAliasingLevel = 8;
     
     Game game(settings);
     game.run();

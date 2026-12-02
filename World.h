@@ -3,7 +3,6 @@
 
 #include <list>
 #include <SFML/Graphics.hpp>
-#include <SFML/Audio.hpp>
 #include "Map1.h"
 #include "Player.h"
 //#include <boost/geometry.hpp>
@@ -15,7 +14,7 @@ public:
     World();
 
     void update(sf::Time &deltaTime);
-    void processEvents(sf::Event event);
+    void processInput();
     //void add(Entity *entity);
     //void clear();
     //void add(Configuration::Sounds sound_id);

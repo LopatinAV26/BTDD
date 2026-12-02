@@ -5,72 +5,65 @@ Map1::Map1() {
     physicRectPositionZ = 0;
 
     map1PhysicRect1->setSize(sf::Vector2f(128, 1));
-    map1PhysicRect1->setOutlineThickness(0.2);
+    map1PhysicRect1->setOutlineThickness(0.2f);
     map1PhysicRect1->setOutlineColor(sf::Color::Red);
     map1PhysicRect1->setFillColor(sf::Color::Transparent);
 
     map1PhysicRect2Up->setSize(sf::Vector2f(9, 9));
-    map1PhysicRect2Up->setOutlineThickness(0.2);
+    map1PhysicRect2Up->setOutlineThickness(0.2f);
     map1PhysicRect2Up->setOutlineColor(sf::Color::Red);
     map1PhysicRect2Up->setFillColor(sf::Color::Transparent);
 
     map1PhysicRect3->setSize(sf::Vector2f(25, 1));
-    map1PhysicRect3->setOutlineThickness(0.2);
+    map1PhysicRect3->setOutlineThickness(0.2f);
     map1PhysicRect3->setOutlineColor(sf::Color::Red);
     map1PhysicRect3->setFillColor(sf::Color::Transparent);
 
     map1PhysicRect4Up->setSize(sf::Vector2f(9, 9));
-    map1PhysicRect4Up->setOutlineThickness(0.2);
+    map1PhysicRect4Up->setOutlineThickness(0.2f);
     map1PhysicRect4Up->setOutlineColor(sf::Color::Red);
     map1PhysicRect4Up->setFillColor(sf::Color::Transparent);
 
     map1PhysicRect5->setSize(sf::Vector2f(89, 1));
-    map1PhysicRect5->setOutlineThickness(0.2);
+    map1PhysicRect5->setOutlineThickness(0.2f);
     map1PhysicRect5->setOutlineColor(sf::Color::Red);
     map1PhysicRect5->setFillColor(sf::Color::Transparent);
 
     if (!textureSpace->loadFromFile("Resources/Textures/Space.png"))
-        throw std::runtime_error("Impossible to load file");
+        throw std::runtime_error("Could not load Resources/Textures/Space.png");
     textureSpace->setSmooth(false);
     textureSpace->setRepeated(true);
-    spriteSpace->setTexture(*textureSpace);
-    spriteSpace->setTextureRect(sf::IntRect(0, 0, 2174, 600));
-    spriteSpace->setPosition(0, 0);
+    spriteSpace->setTextureRect({{0, 0}, {2174, 600}});
+    spriteSpace->setPosition({0, 0});
 
-    spriteSpace2->setTexture(*textureSpace);
     spriteSpace2->setTextureRect(spriteSpace->getTextureRect());
-    spriteSpace2->setPosition(spriteSpace->getPosition().x + spriteSpace->getTextureRect().width, 0);
+    spriteSpace2->setPosition({spriteSpace->getPosition().x + spriteSpace->getTextureRect().size.x, 0});
 
-    textureShip->loadFromFile("Resources/Textures/Ship.png");
+    if (!textureShip->loadFromFile("Resources/Textures/Ship.png"))
+        throw std::runtime_error("Could not load Resources/Textures/Ship.png");
     textureShip->setSmooth(false);
-    spriteShip->setTexture(*textureShip);
-    spriteShip->setTextureRect(sf::IntRect(0, 0, 2174, 423));
-    spriteShip->setPosition(0, 0);
+    spriteShip->setTextureRect({{0, 0}, {2174, 423}});
+    spriteShip->setPosition({0, 0});
 
-    spriteDoor->setTexture(*textureShip);
-    spriteDoor->setTextureRect(sf::IntRect(6, 546, 153, 119));
-    spriteDoor->setPosition(spriteShip->getPosition().x + 2016, spriteShip->getPosition().y + 167);
+    spriteDoor->setTextureRect({{6, 546}, {153, 119}});
+    spriteDoor->setPosition({spriteShip->getPosition().x + 2016, spriteShip->getPosition().y + 167});
 
-    spriteFan->setTexture(*textureShip);
-    spriteFan->setTextureRect(sf::IntRect(1025, 600, 31, 32));
-    vectorFan.reserve(14);
-    for (uint index = 0; index < vectorFan.capacity(); ++index) {
-        vectorFan.push_back(*spriteFan);
-    }
-    vectorFan[0].setPosition(spriteShip->getPosition().x + 481, spriteShip->getPosition().y + 271);
-    vectorFan[1].setPosition(spriteShip->getPosition().x + 673, spriteShip->getPosition().y + 239);
-    vectorFan[2].setPosition(spriteShip->getPosition().x + 1185, spriteShip->getPosition().y + 271);
-    vectorFan[3].setPosition(spriteShip->getPosition().x + 1249, spriteShip->getPosition().y + 303);
-    vectorFan[4].setPosition(spriteShip->getPosition().x + 1697, spriteShip->getPosition().y + 239);
-    vectorFan[5].setPosition(spriteShip->getPosition().x + 1729, spriteShip->getPosition().y + 255);
-    vectorFan[6].setPosition(spriteShip->getPosition().x + 1761, spriteShip->getPosition().y + 271);
-    vectorFan[7].setPosition(spriteShip->getPosition().x + 1793, spriteShip->getPosition().y + 287);
-    vectorFan[8].setPosition(spriteShip->getPosition().x + 1825, spriteShip->getPosition().y + 303);
-    vectorFan[9].setPosition(spriteShip->getPosition().x + 1986, spriteShip->getPosition().y + 207);
-    vectorFan[10].setPosition(spriteShip->getPosition().x + 2017, spriteShip->getPosition().y + 175);
-    vectorFan[11].setPosition(spriteShip->getPosition().x + 2049, spriteShip->getPosition().y + 143);
-    vectorFan[12].setPosition(spriteShip->getPosition().x + 2113, spriteShip->getPosition().y + 271);
-    vectorFan[13].setPosition(spriteShip->getPosition().x + 2146, spriteShip->getPosition().y + 239);
+    spriteFan->setTextureRect({{1025, 600}, {31, 32}});
+    vectorFan.assign(14, *spriteFan);
+    vectorFan[0].setPosition({spriteShip->getPosition().x + 481, spriteShip->getPosition().y + 271});
+    vectorFan[1].setPosition({spriteShip->getPosition().x + 673, spriteShip->getPosition().y + 239});
+    vectorFan[2].setPosition({spriteShip->getPosition().x + 1185, spriteShip->getPosition().y + 271});
+    vectorFan[3].setPosition({spriteShip->getPosition().x + 1249, spriteShip->getPosition().y + 303});
+    vectorFan[4].setPosition({spriteShip->getPosition().x + 1697, spriteShip->getPosition().y + 239});
+    vectorFan[5].setPosition({spriteShip->getPosition().x + 1729, spriteShip->getPosition().y + 255});
+    vectorFan[6].setPosition({spriteShip->getPosition().x + 1761, spriteShip->getPosition().y + 271});
+    vectorFan[7].setPosition({spriteShip->getPosition().x + 1793, spriteShip->getPosition().y + 287});
+    vectorFan[8].setPosition({spriteShip->getPosition().x + 1825, spriteShip->getPosition().y + 303});
+    vectorFan[9].setPosition({spriteShip->getPosition().x + 1986, spriteShip->getPosition().y + 207});
+    vectorFan[10].setPosition({spriteShip->getPosition().x + 2017, spriteShip->getPosition().y + 175});
+    vectorFan[11].setPosition({spriteShip->getPosition().x + 2049, spriteShip->getPosition().y + 143});
+    vectorFan[12].setPosition({spriteShip->getPosition().x + 2113, spriteShip->getPosition().y + 271});
+    vectorFan[13].setPosition({spriteShip->getPosition().x + 2146, spriteShip->getPosition().y + 239});
 
     /*
         polygon1.setPrimitiveType(sf::LineStrip);
@@ -159,11 +152,12 @@ Map1::~Map1() {
 }
 
 void Map1::update(sf::Time deltaTime) {
-    map1PhysicRect1->setPosition(-32 + physicRectPositionZ * 2, 303 + physicRectPositionZ);
-    map1PhysicRect2Up->setPosition(95 + physicRectPositionZ * 2, 295 + physicRectPositionZ);
-    map1PhysicRect3->setPosition(103 + physicRectPositionZ * 2, 295 + physicRectPositionZ);
-    map1PhysicRect4Up->setPosition(127 + physicRectPositionZ * 2, 287 + physicRectPositionZ);
-    map1PhysicRect5->setPosition(135 + physicRectPositionZ * 2, 287 + physicRectPositionZ);
+    const float z = static_cast<float>(physicRectPositionZ);
+    map1PhysicRect1->setPosition({-32 + z * 2, 303 + z});
+    map1PhysicRect2Up->setPosition({95 + z * 2, 295 + z});
+    map1PhysicRect3->setPosition({103 + z * 2, 295 + z});
+    map1PhysicRect4Up->setPosition({127 + z * 2, 287 + z});
+    map1PhysicRect5->setPosition({135 + z * 2, 287 + z});
 
 //Анимация вентиляторов
     currentFrameFan += speedFan * deltaTime.asSeconds();
@@ -171,18 +165,18 @@ void Map1::update(sf::Time deltaTime) {
         currentFrameFan -= 4;
 
     for (auto &index : vectorFan) {
-        index.setTextureRect(sf::IntRect(33 * static_cast<int>(currentFrameFan) + 1025, 600, 31, 32));
+        index.setTextureRect({{33 * static_cast<int>(currentFrameFan) + 1025, 600}, {31, 32}});
     }
 
 //Зацикленное движение звёзд
-    spriteSpace->move(-20 * deltaTime.asSeconds(), 0);
-    spriteSpace2->move(-20 * deltaTime.asSeconds(), 0);
+    spriteSpace->move({-20 * deltaTime.asSeconds(), 0});
+    spriteSpace2->move({-20 * deltaTime.asSeconds(), 0});
 
-    if ((spriteSpace->getPosition().x + spriteSpace->getTextureRect().width) < spriteShip->getPosition().x)
-        spriteSpace->setPosition(spriteShip->getGlobalBounds().width, 0);
+    if ((spriteSpace->getPosition().x + spriteSpace->getTextureRect().size.x) < spriteShip->getPosition().x)
+        spriteSpace->setPosition({spriteShip->getGlobalBounds().size.x, 0});
 
-    if ((spriteSpace2->getPosition().x + spriteSpace2->getTextureRect().width) < spriteShip->getPosition().x)
-        spriteSpace2->setPosition(spriteShip->getGlobalBounds().width, 0);
+    if ((spriteSpace2->getPosition().x + spriteSpace2->getTextureRect().size.x) < spriteShip->getPosition().x)
+        spriteSpace2->setPosition({spriteShip->getGlobalBounds().size.x, 0});
 
 }
 

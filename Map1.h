@@ -29,21 +29,21 @@ public:
     sf::RectangleShape *map1PhysicRect4Up = new sf::RectangleShape;
     sf::RectangleShape *map1PhysicRect5 = new sf::RectangleShape;
 
-    int physicRectPositionZ;
+    int physicRectPositionZ {0};
 
 private:
     virtual void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
 
     sf::Texture *textureSpace = new sf::Texture;
-    sf::Sprite *spriteSpace = new sf::Sprite;
-    sf::Sprite *spriteSpace2 = new sf::Sprite;
+    sf::Sprite *spriteSpace = new sf::Sprite(*textureSpace);
+    sf::Sprite *spriteSpace2 = new sf::Sprite(*textureSpace);
     sf::Texture *textureShip = new sf::Texture;
-    sf::Sprite *spriteShip = new sf::Sprite;
-    sf::Sprite *spriteFan = new sf::Sprite;
-    sf::Sprite *spriteDoor = new sf::Sprite;
+    sf::Sprite *spriteShip = new sf::Sprite(*textureShip);
+    sf::Sprite *spriteFan = new sf::Sprite(*textureShip);
+    sf::Sprite *spriteDoor = new sf::Sprite(*textureShip);
     std::vector<sf::Sprite>vectorFan;
     float currentFrameFan {0};
-    uint speedFan {20};
+    unsigned int speedFan {20};
 };
 
 #endif // MAP1_H

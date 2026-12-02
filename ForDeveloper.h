@@ -18,7 +18,8 @@ private:
     sf::String string;
     sf::Font font;
     sf::Text text;
-    float timePeriod;
+    bool fontLoaded;
+    float timePeriod {0};
 };
 
 #endif // FORDEVELOPER_H

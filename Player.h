@@ -2,6 +2,7 @@
 #define PLAYER_H
 
 #include <SFML/Graphics.hpp>
+#include <cstdint>
 
 class Player : public sf::Drawable, public sf::Transformable {
 public:
@@ -10,7 +11,7 @@ public:
     Player();
     ~Player();
 
-    void processEvents(sf::Event event);
+    void processInput();
     void update(sf::Time &deltaTime);
 
     float getPositionX()const;
@@ -40,18 +41,18 @@ private:
     virtual void draw(sf::RenderTarget &target, sf::RenderStates states)const override;
 
     sf::Texture *texturePlayer = new sf::Texture;
-    sf::Sprite *spritePlayer = new sf::Sprite;
+    sf::Sprite *spritePlayer = new sf::Sprite(*texturePlayer);
 
-    uint8_t speedAnimation;
-    uint8_t frameCount;
-    uint8_t frameStep {0};
-    float currentFrame;
+    std::uint8_t speedAnimation {0};
+    std::uint8_t frameCount {0};
+    std::uint8_t frameStep {0};
+    float currentFrame {0};
     
     float speedX;
-    float speedY;
+    float speedY {0};
     float speedZ;
-    int8_t dirX {1};
-    int8_t dirY {0};
+    std::int8_t dirX {1};
+    std::int8_t dirY {0};
 };
 
 #endif // PLAYER_H
